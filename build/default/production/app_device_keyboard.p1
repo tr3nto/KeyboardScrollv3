@@ -1,0 +1,1325 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"48 app_device_keyboard.c
+[; ;app_device_keyboard.c: 48: const struct{uint8_t report[63];}hid_rpt01={
+[s S688 `uc -> 63 `i ]
+[n S688 . report ]
+"228
+[; ;app_device_keyboard.c: 228: {
+[s S694 `*v 1 `*v 1 `uc 1 `a 1 ]
+[n S694 . lastINTransmission lastOUTTransmission key waitingForRelease ]
+"255
+[; ;app_device_keyboard.c: 255: static ENCODER_MODE encoderMode = ENCODER_MODE_VERTICAL;
+[c E5500 0 1 .. ]
+[n E5500 . ENCODER_MODE_VERTICAL ENCODER_MODE_HORIZONTAL  ]
+"114
+[; ;app_device_keyboard.c: 114:         {
+[s S691 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S691 . leftControl leftShift leftAlt leftGUI rightControl rightShift rightAlt rightGUI ]
+"111
+[; ;app_device_keyboard.c: 111:     {
+[u S690 `uc 1 `S691 1 ]
+[n S690 . value bits ]
+"93
+[; ;app_device_keyboard.c: 93: {
+[s S689 `S690 1 :8 `uc 1 `uc -> 6 `i ]
+[n S689 . modifiers . keys ]
+"188
+[; ;app_device_keyboard.c: 188:     {
+[s S693 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :3 `uc 1 ]
+[n S693 . numLock capsLock scrollLock compose kana . ]
+"184
+[; ;app_device_keyboard.c: 184: {
+[u S692 `uc 1 `S693 1 ]
+[n S692 . value leds ]
+"49 ./encoder.h
+[; ;./encoder.h: 49: void ENCODER_Initialize(void);
+[v _ENCODER_Initialize `(v ~T0 @X0 0 ef ]
+"278 app_device_keyboard.c
+[; ;app_device_keyboard.c: 278: extern volatile signed int SOFCounter;
+[v _SOFCounter `Vi ~T0 @X0 0 e ]
+"355 ./usb_device.h
+[; ;./usb_device.h: 355: void USBEnableEndpoint(uint8_t ep, uint8_t options);
+[v _USBEnableEndpoint `(v ~T0 @X0 0 ef2`uc`uc ]
+"448
+[; ;./usb_device.h: 448: void* USBTransferOnePacket(uint8_t ep,uint8_t dir,uint8_t* data,uint8_t len);
+[v _USBTransferOnePacket `(*v ~T0 @X0 0 ef4`uc`uc`*uc`uc ]
+"337 app_device_keyboard.c
+[; ;app_device_keyboard.c: 337:     if( USBDeviceState < CONFIGURED_STATE )
+[c E5211 0 1 2 4 8 16 32 .. ]
+[n E5211 . DETACHED_STATE ATTACHED_STATE POWERED_STATE DEFAULT_STATE ADR_PENDING_STATE ADDRESS_STATE CONFIGURED_STATE  ]
+"2050 ./usb_device.h
+[; ;./usb_device.h: 2050: extern volatile USB_DEVICE_STATE USBDeviceState;
+[v _USBDeviceState `VE5211 ~T0 @X0 0 e ]
+"365 C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 365:     struct {
+[s S23 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S23 . . SUSPND RESUME USBEN PKTDIS SE0 PPBRST ]
+"364
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 364: typedef union {
+[u S22 `S23 1 ]
+[n S22 . . ]
+"375
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 375: extern volatile UCONbits_t UCONbits __attribute__((address(0xF60)));
+[v _UCONbits `VS22 ~T0 @X0 0 e@3936 ]
+"350 app_device_keyboard.c
+[; ;app_device_keyboard.c: 350:         if(BUTTON_IsPressed(BUTTON_S2) == 0)
+[c E4917 0 1 2 .. ]
+[n E4917 . BUTTON_NONE BUTTON_S2 BUTTON_S3  ]
+"54 ./buttons.h
+[; ;./buttons.h: 54: _Bool BUTTON_IsPressed(BUTTON button);
+[v _BUTTON_IsPressed `(a ~T0 @X0 0 ef1`E4917 ]
+"29 C:\Program Files\Microchip\xc8\v3.10\pic\include\c99/string.h
+[; ;C:\Program Files\Microchip\xc8\v3.10\pic\include\c99/string.h: 29: void *memset (void *, int, size_t);
+[v _memset `(*v ~T0 @X0 0 ef3`*v`i`ui ]
+"82 ./encoder.h
+[; ;./encoder.h: 82: void ENCODER_Task(void);
+[v _ENCODER_Task `(v ~T0 @X0 0 ef ]
+"412 app_device_keyboard.c
+[; ;app_device_keyboard.c: 412:         ENCODER_DIRECTION encoderDir = ENCODER_GetDirection();
+[c E5455 0 1 2 .. ]
+[n E5455 . ENCODER_NONE ENCODER_CW ENCODER_CCW  ]
+"67 ./encoder.h
+[; ;./encoder.h: 67: ENCODER_DIRECTION ENCODER_GetDirection(void);
+[v _ENCODER_GetDirection `(E5455 ~T0 @X0 0 ef ]
+"274 app_device_keyboard.c
+[; ;app_device_keyboard.c: 274: static void APP_KeyboardProcessOutputReport(void);
+[v _APP_KeyboardProcessOutputReport `(v ~T0 @X0 0 sf ]
+"496
+[; ;app_device_keyboard.c: 496:         LED_On(LED_D2);
+[c E4926 0 1 2 3 4 .. ]
+[n E4926 . LED_NONE LED_D1 LED_D2 LED_D3 LED_D4  ]
+"58 ./leds.h
+[; ;./leds.h: 58: void LED_On(LED led);
+[v _LED_On `(v ~T0 @X0 0 ef1`E4926 ]
+"76
+[; ;./leds.h: 76: void LED_Off(LED led);
+[v _LED_Off `(v ~T0 @X0 0 ef1`E4926 ]
+"305 ./usb_device_hid.h
+[; ;./usb_device_hid.h: 305: extern volatile uint8_t CtrlTrfData[8];
+[v _CtrlTrfData `Vuc ~T0 @X0 -> 0 `x e ]
+"2028 ./usb_device.h
+[; ;./usb_device.h: 2028:     {
+[u S672 `*uc 1 `*us 1 ]
+[n S672 . bRam wRam ]
+"2037
+[; ;./usb_device.h: 2037:         {
+[s S674 :7 `uc 1 :1 `uc 1 ]
+[n S674 . reserved busy ]
+"2035
+[; ;./usb_device.h: 2035:     {
+[u S673 `S674 1 `uc 1 ]
+[n S673 . bits Val ]
+"1985
+[; ;./usb_device.h: 1985:     {
+[s S666 `uc 1 `uc 1 ]
+[n S666 . LB HB ]
+"1981
+[; ;./usb_device.h: 1981: {
+[u S665 `us 1 `uc -> 2 `i `S666 1 ]
+[n S665 . Val v byte ]
+[v F5340 `(v ~T0 @X0 0 tf ]
+"2026
+[; ;./usb_device.h: 2026: {
+[s S671 `S672 1 `S673 1 `S665 1 `*F5340 1 ]
+[n S671 . pDst info wCount pFunc ]
+"610 ./usb_hal_pic18.h
+[; ;./usb_hal_pic18.h: 610:     extern volatile OUT_PIPE outPipes[1];
+[v _outPipes `VS671 ~T0 @X0 -> 0 `x e ]
+"52 C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 52: __asm("SRCON1 equ 0F57h");
+[; <" SRCON1 equ 0F57h ;# ">
+"114
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 114: __asm("SRCON0 equ 0F58h");
+[; <" SRCON0 equ 0F58h ;# ">
+"185
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 185: __asm("CCPTMRS equ 0F59h");
+[; <" CCPTMRS equ 0F59h ;# ">
+"212
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 212: __asm("VREGCON equ 0F5Ah");
+[; <" VREGCON equ 0F5Ah ;# ">
+"232
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 232: __asm("ANSELA equ 0F5Bh");
+[; <" ANSELA equ 0F5Bh ;# ">
+"277
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 277: __asm("ANSELB equ 0F5Ch");
+[; <" ANSELB equ 0F5Ch ;# ">
+"327
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 327: __asm("ANSELC equ 0F5Dh");
+[; <" ANSELC equ 0F5Dh ;# ">
+"361
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 361: __asm("UCON equ 0F60h");
+[; <" UCON equ 0F60h ;# ">
+"412
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 412: __asm("USTAT equ 0F61h");
+[; <" USTAT equ 0F61h ;# ">
+"472
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 472: __asm("UCFG equ 0F62h");
+[; <" UCFG equ 0F62h ;# ">
+"551
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 551: __asm("UADDR equ 0F63h");
+[; <" UADDR equ 0F63h ;# ">
+"615
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 615: __asm("UIE equ 0F64h");
+[; <" UIE equ 0F64h ;# ">
+"671
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 671: __asm("UIR equ 0F65h");
+[; <" UIR equ 0F65h ;# ">
+"727
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 727: __asm("UEIE equ 0F66h");
+[; <" UEIE equ 0F66h ;# ">
+"778
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 778: __asm("UEIR equ 0F67h");
+[; <" UEIR equ 0F67h ;# ">
+"829
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 829: __asm("UFRM equ 0F68h");
+[; <" UFRM equ 0F68h ;# ">
+"836
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 836: __asm("UFRML equ 0F68h");
+[; <" UFRML equ 0F68h ;# ">
+"914
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 914: __asm("UFRMH equ 0F69h");
+[; <" UFRMH equ 0F69h ;# ">
+"954
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 954: __asm("UEP0 equ 0F6Ah");
+[; <" UEP0 equ 0F6Ah ;# ">
+"1062
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 1062: __asm("UEP1 equ 0F6Bh");
+[; <" UEP1 equ 0F6Bh ;# ">
+"1170
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 1170: __asm("UEP2 equ 0F6Ch");
+[; <" UEP2 equ 0F6Ch ;# ">
+"1278
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 1278: __asm("UEP3 equ 0F6Dh");
+[; <" UEP3 equ 0F6Dh ;# ">
+"1386
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 1386: __asm("UEP4 equ 0F6Eh");
+[; <" UEP4 equ 0F6Eh ;# ">
+"1494
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 1494: __asm("UEP5 equ 0F6Fh");
+[; <" UEP5 equ 0F6Fh ;# ">
+"1602
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 1602: __asm("UEP6 equ 0F70h");
+[; <" UEP6 equ 0F70h ;# ">
+"1710
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 1710: __asm("UEP7 equ 0F71h");
+[; <" UEP7 equ 0F71h ;# ">
+"1818
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 1818: __asm("UEP8 equ 0F72h");
+[; <" UEP8 equ 0F72h ;# ">
+"1894
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 1894: __asm("UEP9 equ 0F73h");
+[; <" UEP9 equ 0F73h ;# ">
+"1970
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 1970: __asm("UEP10 equ 0F74h");
+[; <" UEP10 equ 0F74h ;# ">
+"2046
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 2046: __asm("UEP11 equ 0F75h");
+[; <" UEP11 equ 0F75h ;# ">
+"2122
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 2122: __asm("UEP12 equ 0F76h");
+[; <" UEP12 equ 0F76h ;# ">
+"2198
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 2198: __asm("UEP13 equ 0F77h");
+[; <" UEP13 equ 0F77h ;# ">
+"2274
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 2274: __asm("UEP14 equ 0F78h");
+[; <" UEP14 equ 0F78h ;# ">
+"2350
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 2350: __asm("UEP15 equ 0F79h");
+[; <" UEP15 equ 0F79h ;# ">
+"2426
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 2426: __asm("SLRCON equ 0F7Ah");
+[; <" SLRCON equ 0F7Ah ;# ">
+"2458
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 2458: __asm("VREFCON2 equ 0F7Bh");
+[; <" VREFCON2 equ 0F7Bh ;# ">
+"2510
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 2510: __asm("VREFCON1 equ 0F7Ch");
+[; <" VREFCON1 equ 0F7Ch ;# ">
+"2571
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 2571: __asm("VREFCON0 equ 0F7Dh");
+[; <" VREFCON0 equ 0F7Dh ;# ">
+"2631
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 2631: __asm("PMD0 equ 0F7Eh");
+[; <" PMD0 equ 0F7Eh ;# ">
+"2713
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 2713: __asm("PMD1 equ 0F7Fh");
+[; <" PMD1 equ 0F7Fh ;# ">
+"2795
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 2795: __asm("PORTA equ 0F80h");
+[; <" PORTA equ 0F80h ;# ">
+"2947
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 2947: __asm("PORTB equ 0F81h");
+[; <" PORTB equ 0F81h ;# ">
+"3057
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 3057: __asm("PORTC equ 0F82h");
+[; <" PORTC equ 0F82h ;# ">
+"3199
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 3199: __asm("PORTE equ 0F84h");
+[; <" PORTE equ 0F84h ;# ">
+"3238
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 3238: __asm("WPUB equ 0F85h");
+[; <" WPUB equ 0F85h ;# ">
+"3300
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 3300: __asm("IOCB equ 0F86h");
+[; <" IOCB equ 0F86h ;# ">
+"3339
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 3339: __asm("IOCC equ 0F87h");
+[; <" IOCC equ 0F87h ;# ">
+"3396
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 3396: __asm("CTMUICON equ 0F88h");
+[; <" CTMUICON equ 0F88h ;# ">
+"3472
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 3472: __asm("LATA equ 0F89h");
+[; <" LATA equ 0F89h ;# ">
+"3584
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 3584: __asm("LATB equ 0F8Ah");
+[; <" LATB equ 0F8Ah ;# ">
+"3696
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 3696: __asm("LATC equ 0F8Bh");
+[; <" LATC equ 0F8Bh ;# ">
+"3798
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 3798: __asm("CTMUCONL equ 0F8Eh");
+[; <" CTMUCONL equ 0F8Eh ;# ">
+"3803
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 3803: __asm("CTMUCON1 equ 0F8Eh");
+[; <" CTMUCON1 equ 0F8Eh ;# ">
+"3952
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 3952: __asm("CTMUCONH equ 0F8Fh");
+[; <" CTMUCONH equ 0F8Fh ;# ">
+"3957
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 3957: __asm("CTMUCON0 equ 0F8Fh");
+[; <" CTMUCON0 equ 0F8Fh ;# ">
+"4108
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 4108: __asm("CCPR2 equ 0F90h");
+[; <" CCPR2 equ 0F90h ;# ">
+"4115
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 4115: __asm("CCPR2L equ 0F90h");
+[; <" CCPR2L equ 0F90h ;# ">
+"4135
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 4135: __asm("CCPR2H equ 0F91h");
+[; <" CCPR2H equ 0F91h ;# ">
+"4155
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 4155: __asm("TRISA equ 0F92h");
+[; <" TRISA equ 0F92h ;# ">
+"4160
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 4160: __asm("DDRA equ 0F92h");
+[; <" DDRA equ 0F92h ;# ">
+"4377
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 4377: __asm("TRISB equ 0F93h");
+[; <" TRISB equ 0F93h ;# ">
+"4382
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 4382: __asm("DDRB equ 0F93h");
+[; <" DDRB equ 0F93h ;# ">
+"4599
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 4599: __asm("TRISC equ 0F94h");
+[; <" TRISC equ 0F94h ;# ">
+"4604
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 4604: __asm("DDRC equ 0F94h");
+[; <" DDRC equ 0F94h ;# ">
+"4777
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 4777: __asm("CCP2CON equ 0F97h");
+[; <" CCP2CON equ 0F97h ;# ">
+"4782
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 4782: __asm("ECCP2CON equ 0F97h");
+[; <" ECCP2CON equ 0F97h ;# ">
+"4933
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 4933: __asm("CM1CON0 equ 0F98h");
+[; <" CM1CON0 equ 0F98h ;# ">
+"5056
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 5056: __asm("CM2CON0 equ 0F99h");
+[; <" CM2CON0 equ 0F99h ;# ">
+"5179
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 5179: __asm("CM2CON1 equ 0F9Ah");
+[; <" CM2CON1 equ 0F9Ah ;# ">
+"5241
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 5241: __asm("OSCTUNE equ 0F9Bh");
+[; <" OSCTUNE equ 0F9Bh ;# ">
+"5311
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 5311: __asm("HLVDCON equ 0F9Ch");
+[; <" HLVDCON equ 0F9Ch ;# ">
+"5381
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 5381: __asm("PIE1 equ 0F9Dh");
+[; <" PIE1 equ 0F9Dh ;# ">
+"5480
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 5480: __asm("PIR1 equ 0F9Eh");
+[; <" PIR1 equ 0F9Eh ;# ">
+"5579
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 5579: __asm("IPR1 equ 0F9Fh");
+[; <" IPR1 equ 0F9Fh ;# ">
+"5678
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 5678: __asm("PIE2 equ 0FA0h");
+[; <" PIE2 equ 0FA0h ;# ">
+"5777
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 5777: __asm("PIR2 equ 0FA1h");
+[; <" PIR2 equ 0FA1h ;# ">
+"5876
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 5876: __asm("IPR2 equ 0FA2h");
+[; <" IPR2 equ 0FA2h ;# ">
+"5975
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 5975: __asm("PIE3 equ 0FA3h");
+[; <" PIE3 equ 0FA3h ;# ">
+"6048
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6048: __asm("PIR3 equ 0FA4h");
+[; <" PIR3 equ 0FA4h ;# ">
+"6095
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6095: __asm("IPR3 equ 0FA5h");
+[; <" IPR3 equ 0FA5h ;# ">
+"6142
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6142: __asm("EECON1 equ 0FA6h");
+[; <" EECON1 equ 0FA6h ;# ">
+"6208
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6208: __asm("EECON2 equ 0FA7h");
+[; <" EECON2 equ 0FA7h ;# ">
+"6228
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6228: __asm("EEDATA equ 0FA8h");
+[; <" EEDATA equ 0FA8h ;# ">
+"6235
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6235: __asm("EEADR equ 0FA9h");
+[; <" EEADR equ 0FA9h ;# ">
+"6242
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6242: __asm("RCSTA1 equ 0FABh");
+[; <" RCSTA1 equ 0FABh ;# ">
+"6247
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6247: __asm("RCSTA equ 0FABh");
+[; <" RCSTA equ 0FABh ;# ">
+"6448
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6448: __asm("TXSTA1 equ 0FACh");
+[; <" TXSTA1 equ 0FACh ;# ">
+"6453
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6453: __asm("TXSTA equ 0FACh");
+[; <" TXSTA equ 0FACh ;# ">
+"6742
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6742: __asm("TXREG1 equ 0FADh");
+[; <" TXREG1 equ 0FADh ;# ">
+"6747
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6747: __asm("TXREG equ 0FADh");
+[; <" TXREG equ 0FADh ;# ">
+"6780
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6780: __asm("RCREG1 equ 0FAEh");
+[; <" RCREG1 equ 0FAEh ;# ">
+"6785
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6785: __asm("RCREG equ 0FAEh");
+[; <" RCREG equ 0FAEh ;# ">
+"6818
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6818: __asm("SPBRG1 equ 0FAFh");
+[; <" SPBRG1 equ 0FAFh ;# ">
+"6823
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6823: __asm("SPBRG equ 0FAFh");
+[; <" SPBRG equ 0FAFh ;# ">
+"6956
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6956: __asm("SPBRGH1 equ 0FB0h");
+[; <" SPBRGH1 equ 0FB0h ;# ">
+"6961
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 6961: __asm("SPBRGH equ 0FB0h");
+[; <" SPBRGH equ 0FB0h ;# ">
+"7094
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 7094: __asm("T3CON equ 0FB1h");
+[; <" T3CON equ 0FB1h ;# ">
+"7223
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 7223: __asm("TMR3 equ 0FB2h");
+[; <" TMR3 equ 0FB2h ;# ">
+"7230
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 7230: __asm("TMR3L equ 0FB2h");
+[; <" TMR3L equ 0FB2h ;# ">
+"7250
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 7250: __asm("TMR3H equ 0FB3h");
+[; <" TMR3H equ 0FB3h ;# ">
+"7270
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 7270: __asm("T3GCON equ 0FB4h");
+[; <" T3GCON equ 0FB4h ;# ">
+"7401
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 7401: __asm("ACTCON equ 0FB5h");
+[; <" ACTCON equ 0FB5h ;# ">
+"7406
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 7406: __asm("STCON equ 0FB5h");
+[; <" STCON equ 0FB5h ;# ">
+"7607
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 7607: __asm("ECCP1AS equ 0FB6h");
+[; <" ECCP1AS equ 0FB6h ;# ">
+"7741
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 7741: __asm("PWM1CON equ 0FB7h");
+[; <" PWM1CON equ 0FB7h ;# ">
+"7746
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 7746: __asm("ECCP1DEL equ 0FB7h");
+[; <" ECCP1DEL equ 0FB7h ;# ">
+"7891
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 7891: __asm("BAUDCON1 equ 0FB8h");
+[; <" BAUDCON1 equ 0FB8h ;# ">
+"7896
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 7896: __asm("BAUDCON equ 0FB8h");
+[; <" BAUDCON equ 0FB8h ;# ">
+"7900
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 7900: __asm("BAUDCTL equ 0FB8h");
+[; <" BAUDCTL equ 0FB8h ;# ">
+"8401
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 8401: __asm("PSTR1CON equ 0FB9h");
+[; <" PSTR1CON equ 0FB9h ;# ">
+"8477
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 8477: __asm("T2CON equ 0FBAh");
+[; <" T2CON equ 0FBAh ;# ">
+"8548
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 8548: __asm("PR2 equ 0FBBh");
+[; <" PR2 equ 0FBBh ;# ">
+"8568
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 8568: __asm("TMR2 equ 0FBCh");
+[; <" TMR2 equ 0FBCh ;# ">
+"8588
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 8588: __asm("CCP1CON equ 0FBDh");
+[; <" CCP1CON equ 0FBDh ;# ">
+"8593
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 8593: __asm("ECCP1CON equ 0FBDh");
+[; <" ECCP1CON equ 0FBDh ;# ">
+"8780
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 8780: __asm("CCPR1 equ 0FBEh");
+[; <" CCPR1 equ 0FBEh ;# ">
+"8787
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 8787: __asm("CCPR1L equ 0FBEh");
+[; <" CCPR1L equ 0FBEh ;# ">
+"8807
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 8807: __asm("CCPR1H equ 0FBFh");
+[; <" CCPR1H equ 0FBFh ;# ">
+"8827
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 8827: __asm("ADCON2 equ 0FC0h");
+[; <" ADCON2 equ 0FC0h ;# ">
+"8898
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 8898: __asm("ADCON1 equ 0FC1h");
+[; <" ADCON1 equ 0FC1h ;# ">
+"8966
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 8966: __asm("ADCON0 equ 0FC2h");
+[; <" ADCON0 equ 0FC2h ;# ">
+"9061
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 9061: __asm("ADRESL equ 0FC3h");
+[; <" ADRESL equ 0FC3h ;# ">
+"9068
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 9068: __asm("ADRESH equ 0FC4h");
+[; <" ADRESH equ 0FC4h ;# ">
+"9075
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 9075: __asm("SSP1CON2 equ 0FC5h");
+[; <" SSP1CON2 equ 0FC5h ;# ">
+"9080
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 9080: __asm("SSPCON2 equ 0FC5h");
+[; <" SSPCON2 equ 0FC5h ;# ">
+"9429
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 9429: __asm("SSP1CON1 equ 0FC6h");
+[; <" SSP1CON1 equ 0FC6h ;# ">
+"9434
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 9434: __asm("SSPCON equ 0FC6h");
+[; <" SSPCON equ 0FC6h ;# ">
+"9438
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 9438: __asm("SSPCON1 equ 0FC6h");
+[; <" SSPCON1 equ 0FC6h ;# ">
+"9783
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 9783: __asm("SSP1STAT equ 0FC7h");
+[; <" SSP1STAT equ 0FC7h ;# ">
+"9788
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 9788: __asm("SSPSTAT equ 0FC7h");
+[; <" SSPSTAT equ 0FC7h ;# ">
+"10381
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 10381: __asm("SSP1ADD equ 0FC8h");
+[; <" SSP1ADD equ 0FC8h ;# ">
+"10386
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 10386: __asm("SSPADD equ 0FC8h");
+[; <" SSPADD equ 0FC8h ;# ">
+"10719
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 10719: __asm("SSP1BUF equ 0FC9h");
+[; <" SSP1BUF equ 0FC9h ;# ">
+"10724
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 10724: __asm("SSPBUF equ 0FC9h");
+[; <" SSPBUF equ 0FC9h ;# ">
+"10757
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 10757: __asm("SSP1MSK equ 0FCAh");
+[; <" SSP1MSK equ 0FCAh ;# ">
+"10762
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 10762: __asm("SSPMSK equ 0FCAh");
+[; <" SSPMSK equ 0FCAh ;# ">
+"10895
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 10895: __asm("SSP1CON3 equ 0FCBh");
+[; <" SSP1CON3 equ 0FCBh ;# ">
+"10900
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 10900: __asm("SSPCON3 equ 0FCBh");
+[; <" SSPCON3 equ 0FCBh ;# ">
+"11017
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11017: __asm("T1GCON equ 0FCCh");
+[; <" T1GCON equ 0FCCh ;# ">
+"11148
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11148: __asm("T1CON equ 0FCDh");
+[; <" T1CON equ 0FCDh ;# ">
+"11277
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11277: __asm("TMR1 equ 0FCEh");
+[; <" TMR1 equ 0FCEh ;# ">
+"11284
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11284: __asm("TMR1L equ 0FCEh");
+[; <" TMR1L equ 0FCEh ;# ">
+"11304
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11304: __asm("TMR1H equ 0FCFh");
+[; <" TMR1H equ 0FCFh ;# ">
+"11324
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11324: __asm("RCON equ 0FD0h");
+[; <" RCON equ 0FD0h ;# ">
+"11457
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11457: __asm("WDTCON equ 0FD1h");
+[; <" WDTCON equ 0FD1h ;# ">
+"11485
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11485: __asm("OSCCON2 equ 0FD2h");
+[; <" OSCCON2 equ 0FD2h ;# ">
+"11547
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11547: __asm("OSCCON equ 0FD3h");
+[; <" OSCCON equ 0FD3h ;# ">
+"11630
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11630: __asm("T0CON equ 0FD5h");
+[; <" T0CON equ 0FD5h ;# ">
+"11700
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11700: __asm("TMR0 equ 0FD6h");
+[; <" TMR0 equ 0FD6h ;# ">
+"11707
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11707: __asm("TMR0L equ 0FD6h");
+[; <" TMR0L equ 0FD6h ;# ">
+"11727
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11727: __asm("TMR0H equ 0FD7h");
+[; <" TMR0H equ 0FD7h ;# ">
+"11747
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11747: __asm("STATUS equ 0FD8h");
+[; <" STATUS equ 0FD8h ;# ">
+"11818
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11818: __asm("FSR2 equ 0FD9h");
+[; <" FSR2 equ 0FD9h ;# ">
+"11825
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11825: __asm("FSR2L equ 0FD9h");
+[; <" FSR2L equ 0FD9h ;# ">
+"11845
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11845: __asm("FSR2H equ 0FDAh");
+[; <" FSR2H equ 0FDAh ;# ">
+"11852
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11852: __asm("PLUSW2 equ 0FDBh");
+[; <" PLUSW2 equ 0FDBh ;# ">
+"11872
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11872: __asm("PREINC2 equ 0FDCh");
+[; <" PREINC2 equ 0FDCh ;# ">
+"11892
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11892: __asm("POSTDEC2 equ 0FDDh");
+[; <" POSTDEC2 equ 0FDDh ;# ">
+"11912
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11912: __asm("POSTINC2 equ 0FDEh");
+[; <" POSTINC2 equ 0FDEh ;# ">
+"11932
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11932: __asm("INDF2 equ 0FDFh");
+[; <" INDF2 equ 0FDFh ;# ">
+"11952
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11952: __asm("BSR equ 0FE0h");
+[; <" BSR equ 0FE0h ;# ">
+"11959
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11959: __asm("FSR1 equ 0FE1h");
+[; <" FSR1 equ 0FE1h ;# ">
+"11966
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11966: __asm("FSR1L equ 0FE1h");
+[; <" FSR1L equ 0FE1h ;# ">
+"11986
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11986: __asm("FSR1H equ 0FE2h");
+[; <" FSR1H equ 0FE2h ;# ">
+"11993
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 11993: __asm("PLUSW1 equ 0FE3h");
+[; <" PLUSW1 equ 0FE3h ;# ">
+"12013
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12013: __asm("PREINC1 equ 0FE4h");
+[; <" PREINC1 equ 0FE4h ;# ">
+"12033
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12033: __asm("POSTDEC1 equ 0FE5h");
+[; <" POSTDEC1 equ 0FE5h ;# ">
+"12053
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12053: __asm("POSTINC1 equ 0FE6h");
+[; <" POSTINC1 equ 0FE6h ;# ">
+"12073
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12073: __asm("INDF1 equ 0FE7h");
+[; <" INDF1 equ 0FE7h ;# ">
+"12093
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12093: __asm("WREG equ 0FE8h");
+[; <" WREG equ 0FE8h ;# ">
+"12113
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12113: __asm("FSR0 equ 0FE9h");
+[; <" FSR0 equ 0FE9h ;# ">
+"12120
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12120: __asm("FSR0L equ 0FE9h");
+[; <" FSR0L equ 0FE9h ;# ">
+"12140
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12140: __asm("FSR0H equ 0FEAh");
+[; <" FSR0H equ 0FEAh ;# ">
+"12147
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12147: __asm("PLUSW0 equ 0FEBh");
+[; <" PLUSW0 equ 0FEBh ;# ">
+"12167
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12167: __asm("PREINC0 equ 0FECh");
+[; <" PREINC0 equ 0FECh ;# ">
+"12187
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12187: __asm("POSTDEC0 equ 0FEDh");
+[; <" POSTDEC0 equ 0FEDh ;# ">
+"12207
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12207: __asm("POSTINC0 equ 0FEEh");
+[; <" POSTINC0 equ 0FEEh ;# ">
+"12227
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12227: __asm("INDF0 equ 0FEFh");
+[; <" INDF0 equ 0FEFh ;# ">
+"12247
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12247: __asm("INTCON3 equ 0FF0h");
+[; <" INTCON3 equ 0FF0h ;# ">
+"12339
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12339: __asm("INTCON2 equ 0FF1h");
+[; <" INTCON2 equ 0FF1h ;# ">
+"12416
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12416: __asm("INTCON equ 0FF2h");
+[; <" INTCON equ 0FF2h ;# ">
+"12533
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12533: __asm("PROD equ 0FF3h");
+[; <" PROD equ 0FF3h ;# ">
+"12540
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12540: __asm("PRODL equ 0FF3h");
+[; <" PRODL equ 0FF3h ;# ">
+"12560
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12560: __asm("PRODH equ 0FF4h");
+[; <" PRODH equ 0FF4h ;# ">
+"12580
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12580: __asm("TABLAT equ 0FF5h");
+[; <" TABLAT equ 0FF5h ;# ">
+"12602
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12602: __asm("TBLPTR equ 0FF6h");
+[; <" TBLPTR equ 0FF6h ;# ">
+"12609
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12609: __asm("TBLPTRL equ 0FF6h");
+[; <" TBLPTRL equ 0FF6h ;# ">
+"12629
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12629: __asm("TBLPTRH equ 0FF7h");
+[; <" TBLPTRH equ 0FF7h ;# ">
+"12649
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12649: __asm("TBLPTRU equ 0FF8h");
+[; <" TBLPTRU equ 0FF8h ;# ">
+"12658
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12658: __asm("PCLAT equ 0FF9h");
+[; <" PCLAT equ 0FF9h ;# ">
+"12665
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12665: __asm("PC equ 0FF9h");
+[; <" PC equ 0FF9h ;# ">
+"12672
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12672: __asm("PCL equ 0FF9h");
+[; <" PCL equ 0FF9h ;# ">
+"12692
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12692: __asm("PCLATH equ 0FFAh");
+[; <" PCLATH equ 0FFAh ;# ">
+"12712
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12712: __asm("PCLATU equ 0FFBh");
+[; <" PCLATU equ 0FFBh ;# ">
+"12719
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12719: __asm("STKPTR equ 0FFCh");
+[; <" STKPTR equ 0FFCh ;# ">
+"12793
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12793: __asm("TOS equ 0FFDh");
+[; <" TOS equ 0FFDh ;# ">
+"12800
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12800: __asm("TOSL equ 0FFDh");
+[; <" TOSL equ 0FFDh ;# ">
+"12820
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12820: __asm("TOSH equ 0FFEh");
+[; <" TOSH equ 0FFEh ;# ">
+"12840
+[; ;C:/Users/trent/.mchp_packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f25k50.h: 12840: __asm("TOSU equ 0FFFh");
+[; <" TOSU equ 0FFFh ;# ">
+"48 app_device_keyboard.c
+[; ;app_device_keyboard.c: 48: const struct{uint8_t report[63];}hid_rpt01={
+[v _hid_rpt01 `CS688 ~T0 @X0 1 e ]
+[i _hid_rpt01
+:U ..
+:U ..
+:U ..
+-> -> 5 `i `uc
+-> -> 1 `i `uc
+-> -> 9 `i `uc
+-> -> 6 `i `uc
+-> -> 161 `i `uc
+-> -> 1 `i `uc
+-> -> 5 `i `uc
+-> -> 7 `i `uc
+-> -> 25 `i `uc
+-> -> 224 `i `uc
+-> -> 41 `i `uc
+-> -> 231 `i `uc
+-> -> 21 `i `uc
+-> -> 0 `i `uc
+-> -> 37 `i `uc
+-> -> 1 `i `uc
+-> -> 117 `i `uc
+-> -> 1 `i `uc
+-> -> 149 `i `uc
+-> -> 8 `i `uc
+-> -> 129 `i `uc
+-> -> 2 `i `uc
+-> -> 149 `i `uc
+-> -> 1 `i `uc
+-> -> 117 `i `uc
+-> -> 8 `i `uc
+-> -> 129 `i `uc
+-> -> 3 `i `uc
+-> -> 149 `i `uc
+-> -> 5 `i `uc
+-> -> 117 `i `uc
+-> -> 1 `i `uc
+-> -> 5 `i `uc
+-> -> 8 `i `uc
+-> -> 25 `i `uc
+-> -> 1 `i `uc
+-> -> 41 `i `uc
+-> -> 5 `i `uc
+-> -> 145 `i `uc
+-> -> 2 `i `uc
+-> -> 149 `i `uc
+-> -> 1 `i `uc
+-> -> 117 `i `uc
+-> -> 3 `i `uc
+-> -> 145 `i `uc
+-> -> 3 `i `uc
+-> -> 149 `i `uc
+-> -> 6 `i `uc
+-> -> 117 `i `uc
+-> -> 8 `i `uc
+-> -> 21 `i `uc
+-> -> 0 `i `uc
+-> -> 37 `i `uc
+-> -> 101 `i `uc
+-> -> 5 `i `uc
+-> -> 7 `i `uc
+-> -> 25 `i `uc
+-> -> 0 `i `uc
+-> -> 41 `i `uc
+-> -> 101 `i `uc
+-> -> 129 `i `uc
+-> -> 0 `i `uc
+-> -> 192 `i `uc
+..
+..
+..
+]
+"254
+[; ;app_device_keyboard.c: 254: static KEYBOARD keyboard;
+[v _keyboard `S694 ~T0 @X0 1 s ]
+"255
+[; ;app_device_keyboard.c: 255: static ENCODER_MODE encoderMode = ENCODER_MODE_VERTICAL;
+[v _encoderMode `E5500 ~T0 @X0 1 s ]
+[i _encoderMode
+. `E5500 0
+]
+"256
+[; ;app_device_keyboard.c: 256: static _Bool buttonPressed = 0;
+[v _buttonPressed `a ~T0 @X0 1 s ]
+[i _buttonPressed
+-> -> 0 `i `a
+]
+"261
+[; ;app_device_keyboard.c: 261: static KEYBOARD_INPUT_REPORT inputReport __attribute__((address(0x500)));
+[v _inputReport `S689 ~T0 @X0 1 s@1280 ]
+"266
+[; ;app_device_keyboard.c: 266: static volatile KEYBOARD_OUTPUT_REPORT outputReport __attribute__((address(0x508)));
+[v _outputReport `VS692 ~T0 @X0 1 s@1288 ]
+"282
+[; ;app_device_keyboard.c: 282: KEYBOARD_INPUT_REPORT oldInputReport;
+[v _oldInputReport `S689 ~T0 @X0 1 e ]
+"283
+[; ;app_device_keyboard.c: 283: signed int keyboardIdleRate;
+[v _keyboardIdleRate `i ~T0 @X0 1 e ]
+"284
+[; ;app_device_keyboard.c: 284: signed int LocalSOFCount;
+[v _LocalSOFCount `i ~T0 @X0 1 e ]
+"285
+[; ;app_device_keyboard.c: 285: static signed int OldSOFCount;
+[v _OldSOFCount `i ~T0 @X0 1 s ]
+"295
+[; ;app_device_keyboard.c: 295: void APP_KeyboardInit(void)
+[v _APP_KeyboardInit `(v ~T0 @X0 1 ef ]
+"296
+[; ;app_device_keyboard.c: 296: {
+{
+[e :U _APP_KeyboardInit ]
+[f ]
+"299
+[; ;app_device_keyboard.c: 299:     keyboard.lastINTransmission = 0;
+[e = . _keyboard 0 -> -> 0 `i `*v ]
+"301
+[; ;app_device_keyboard.c: 301:     keyboard.waitingForRelease = 0;
+[e = . _keyboard 3 -> -> 0 `i `a ]
+"304
+[; ;app_device_keyboard.c: 304:     keyboardIdleRate = 500;
+[e = _keyboardIdleRate -> 500 `i ]
+"307
+[; ;app_device_keyboard.c: 307:     ENCODER_Initialize();
+[e ( _ENCODER_Initialize ..  ]
+"310
+[; ;app_device_keyboard.c: 310:     encoderMode = ENCODER_MODE_VERTICAL;
+[e = _encoderMode . `E5500 0 ]
+"311
+[; ;app_device_keyboard.c: 311:     buttonPressed = 0;
+[e = _buttonPressed -> -> 0 `i `a ]
+"316
+[; ;app_device_keyboard.c: 316:     while(OldSOFCount != SOFCounter)
+[e $U 696  ]
+[e :U 697 ]
+"317
+[; ;app_device_keyboard.c: 317:     {
+{
+"318
+[; ;app_device_keyboard.c: 318:         OldSOFCount = SOFCounter;
+[e = _OldSOFCount _SOFCounter ]
+"319
+[; ;app_device_keyboard.c: 319:     }
+}
+[e :U 696 ]
+"316
+[; ;app_device_keyboard.c: 316:     while(OldSOFCount != SOFCounter)
+[e $ != _OldSOFCount _SOFCounter 697  ]
+[e :U 698 ]
+"322
+[; ;app_device_keyboard.c: 322:     USBEnableEndpoint(1, 0x02|0x04|0x10|0x08);
+[e ( _USBEnableEndpoint (2 , -> -> 1 `i `uc -> | | | -> 2 `i -> 4 `i -> 16 `i -> 8 `i `uc ]
+"325
+[; ;app_device_keyboard.c: 325:     keyboard.lastOUTTransmission = USBTransferOnePacket(1,0,(uint8_t*)&outputReport,sizeof(outputReport));
+[e = . _keyboard 1 ( _USBTransferOnePacket (4 , , , -> -> 1 `i `uc -> -> 0 `i `uc -> &U _outputReport `*uc -> -> # _outputReport `ui `uc ]
+"326
+[; ;app_device_keyboard.c: 326: }
+[e :UE 695 ]
+}
+"328
+[; ;app_device_keyboard.c: 328: void APP_KeyboardTasks(void)
+[v _APP_KeyboardTasks `(v ~T0 @X0 1 ef ]
+"329
+[; ;app_device_keyboard.c: 329: {
+{
+[e :U _APP_KeyboardTasks ]
+[f ]
+"330
+[; ;app_device_keyboard.c: 330:     signed int TimeDeltaMilliseconds;
+[v _TimeDeltaMilliseconds `i ~T0 @X0 1 a ]
+"331
+[; ;app_device_keyboard.c: 331:     unsigned char i;
+[v _i `uc ~T0 @X0 1 a ]
+"332
+[; ;app_device_keyboard.c: 332:     _Bool needToSendNewReportPacket;
+[v _needToSendNewReportPacket `a ~T0 @X0 1 a ]
+"337
+[; ;app_device_keyboard.c: 337:     if( USBDeviceState < CONFIGURED_STATE )
+[e $ ! < -> _USBDeviceState `ui -> . `E5211 6 `ui 700  ]
+"338
+[; ;app_device_keyboard.c: 338:     {
+{
+"339
+[; ;app_device_keyboard.c: 339:         return;
+[e $UE 699  ]
+"340
+[; ;app_device_keyboard.c: 340:     }
+}
+[e :U 700 ]
+"346
+[; ;app_device_keyboard.c: 346:     if( UCONbits.SUSPND== 1 )
+[e $ ! == -> . . _UCONbits 0 1 `i -> 1 `i 701  ]
+"347
+[; ;app_device_keyboard.c: 347:     {
+{
+"350
+[; ;app_device_keyboard.c: 350:         if(BUTTON_IsPressed(BUTTON_S2) == 0)
+[e $ ! == -> ( _BUTTON_IsPressed (1 . `E4917 1 `i -> 0 `i 702  ]
+"351
+[; ;app_device_keyboard.c: 351:         {
+{
+"353
+[; ;app_device_keyboard.c: 353:         }
+}
+[e :U 702 ]
+"355
+[; ;app_device_keyboard.c: 355:         return;
+[e $UE 699  ]
+"356
+[; ;app_device_keyboard.c: 356:     }
+}
+[e :U 701 ]
+"361
+[; ;app_device_keyboard.c: 361:     while(LocalSOFCount != SOFCounter)
+[e $U 703  ]
+[e :U 704 ]
+"362
+[; ;app_device_keyboard.c: 362:     {
+{
+"363
+[; ;app_device_keyboard.c: 363:         LocalSOFCount = SOFCounter;
+[e = _LocalSOFCount _SOFCounter ]
+"364
+[; ;app_device_keyboard.c: 364:     }
+}
+[e :U 703 ]
+"361
+[; ;app_device_keyboard.c: 361:     while(LocalSOFCount != SOFCounter)
+[e $ != _LocalSOFCount _SOFCounter 704  ]
+[e :U 705 ]
+"368
+[; ;app_device_keyboard.c: 368:     TimeDeltaMilliseconds = LocalSOFCount - OldSOFCount;
+[e = _TimeDeltaMilliseconds - _LocalSOFCount _OldSOFCount ]
+"370
+[; ;app_device_keyboard.c: 370:     if(TimeDeltaMilliseconds < 0)
+[e $ ! < _TimeDeltaMilliseconds -> 0 `i 706  ]
+"371
+[; ;app_device_keyboard.c: 371:     {
+{
+"372
+[; ;app_device_keyboard.c: 372:         TimeDeltaMilliseconds = (32767 - OldSOFCount) + LocalSOFCount;
+[e = _TimeDeltaMilliseconds + - -> 32767 `i _OldSOFCount _LocalSOFCount ]
+"373
+[; ;app_device_keyboard.c: 373:     }
+}
+[e :U 706 ]
+"379
+[; ;app_device_keyboard.c: 379:     if(TimeDeltaMilliseconds > 5000)
+[e $ ! > _TimeDeltaMilliseconds -> 5000 `i 707  ]
+"380
+[; ;app_device_keyboard.c: 380:     {
+{
+"381
+[; ;app_device_keyboard.c: 381:         OldSOFCount = LocalSOFCount - 5000;
+[e = _OldSOFCount - _LocalSOFCount -> 5000 `i ]
+"382
+[; ;app_device_keyboard.c: 382:     }
+}
+[e :U 707 ]
+"387
+[; ;app_device_keyboard.c: 387:     if(((keyboard.lastINTransmission != 0x0000) && ((*(volatile uint8_t*)keyboard.lastINTransmission & 0x80) != 0x00)) == 0)
+[e $ ! == -> && != . _keyboard 0 -> -> 0 `i `*v != & -> *U -> . _keyboard 0 `*Vuc `i -> 128 `i -> 0 `i `i -> 0 `i 708  ]
+"388
+[; ;app_device_keyboard.c: 388:     {
+{
+"390
+[; ;app_device_keyboard.c: 390:         memset(&inputReport, 0, sizeof(inputReport));
+[e ( _memset (3 , , -> &U _inputReport `*v -> 0 `i -> # _inputReport `ui ]
+"393
+[; ;app_device_keyboard.c: 393:         if(BUTTON_IsPressed(BUTTON_S2) == 1)
+[e $ ! == -> ( _BUTTON_IsPressed (1 . `E4917 1 `i -> 1 `i 709  ]
+"394
+[; ;app_device_keyboard.c: 394:         {
+{
+"395
+[; ;app_device_keyboard.c: 395:             if(!buttonPressed) {
+[e $ ! ! != -> _buttonPressed `i -> 0 `i 710  ]
+{
+"397
+[; ;app_device_keyboard.c: 397:                 buttonPressed = 1;
+[e = _buttonPressed -> -> 1 `i `a ]
+"398
+[; ;app_device_keyboard.c: 398:                 if (encoderMode == ENCODER_MODE_VERTICAL) {
+[e $ ! == -> _encoderMode `ui -> . `E5500 0 `ui 711  ]
+{
+"399
+[; ;app_device_keyboard.c: 399:                     encoderMode = ENCODER_MODE_HORIZONTAL;
+[e = _encoderMode . `E5500 1 ]
+"400
+[; ;app_device_keyboard.c: 400:                 } else {
+}
+[e $U 712  ]
+[e :U 711 ]
+{
+"401
+[; ;app_device_keyboard.c: 401:                     encoderMode = ENCODER_MODE_VERTICAL;
+[e = _encoderMode . `E5500 0 ]
+"402
+[; ;app_device_keyboard.c: 402:                 }
+}
+[e :U 712 ]
+"403
+[; ;app_device_keyboard.c: 403:             }
+}
+[e :U 710 ]
+"404
+[; ;app_device_keyboard.c: 404:         }
+}
+[e $U 713  ]
+"405
+[; ;app_device_keyboard.c: 405:         else
+[e :U 709 ]
+"406
+[; ;app_device_keyboard.c: 406:         {
+{
+"407
+[; ;app_device_keyboard.c: 407:             buttonPressed = 0;
+[e = _buttonPressed -> -> 0 `i `a ]
+"408
+[; ;app_device_keyboard.c: 408:         }
+}
+[e :U 713 ]
+"411
+[; ;app_device_keyboard.c: 411:         ENCODER_Task();
+[e ( _ENCODER_Task ..  ]
+"412
+[; ;app_device_keyboard.c: 412:         ENCODER_DIRECTION encoderDir = ENCODER_GetDirection();
+[v _encoderDir `E5455 ~T0 @X0 1 a ]
+[e = _encoderDir ( _ENCODER_GetDirection ..  ]
+"414
+[; ;app_device_keyboard.c: 414:         if (encoderDir == ENCODER_CW) {
+[e $ ! == -> _encoderDir `ui -> . `E5455 1 `ui 714  ]
+{
+"415
+[; ;app_device_keyboard.c: 415:             if (encoderMode == ENCODER_MODE_VERTICAL) {
+[e $ ! == -> _encoderMode `ui -> . `E5500 0 `ui 715  ]
+{
+"417
+[; ;app_device_keyboard.c: 417:                 inputReport.keys[0] = 0x51;
+[e = *U + &U . _inputReport 2 * -> -> -> 0 `i `ui `ux -> -> # *U &U . _inputReport 2 `ui `ux -> -> 81 `i `uc ]
+"418
+[; ;app_device_keyboard.c: 418:             } else {
+}
+[e $U 716  ]
+[e :U 715 ]
+{
+"420
+[; ;app_device_keyboard.c: 420:                 inputReport.keys[0] = 0x4F;
+[e = *U + &U . _inputReport 2 * -> -> -> 0 `i `ui `ux -> -> # *U &U . _inputReport 2 `ui `ux -> -> 79 `i `uc ]
+"421
+[; ;app_device_keyboard.c: 421:             }
+}
+[e :U 716 ]
+"422
+[; ;app_device_keyboard.c: 422:         }
+}
+[e $U 717  ]
+"423
+[; ;app_device_keyboard.c: 423:         else if (encoderDir == ENCODER_CCW) {
+[e :U 714 ]
+[e $ ! == -> _encoderDir `ui -> . `E5455 2 `ui 718  ]
+{
+"424
+[; ;app_device_keyboard.c: 424:             if (encoderMode == ENCODER_MODE_VERTICAL) {
+[e $ ! == -> _encoderMode `ui -> . `E5500 0 `ui 719  ]
+{
+"426
+[; ;app_device_keyboard.c: 426:                 inputReport.keys[0] = 0x52;
+[e = *U + &U . _inputReport 2 * -> -> -> 0 `i `ui `ux -> -> # *U &U . _inputReport 2 `ui `ux -> -> 82 `i `uc ]
+"427
+[; ;app_device_keyboard.c: 427:             } else {
+}
+[e $U 720  ]
+[e :U 719 ]
+{
+"429
+[; ;app_device_keyboard.c: 429:                 inputReport.keys[0] = 0x50;
+[e = *U + &U . _inputReport 2 * -> -> -> 0 `i `ui `ux -> -> # *U &U . _inputReport 2 `ui `ux -> -> 80 `i `uc ]
+"430
+[; ;app_device_keyboard.c: 430:             }
+}
+[e :U 720 ]
+"431
+[; ;app_device_keyboard.c: 431:         }
+}
+[e :U 718 ]
+[e :U 717 ]
+"437
+[; ;app_device_keyboard.c: 437:         needToSendNewReportPacket = 0;
+[e = _needToSendNewReportPacket -> -> 0 `i `a ]
+"438
+[; ;app_device_keyboard.c: 438:         for(i = 0; i < sizeof(inputReport); i++)
+{
+[e = _i -> -> 0 `i `uc ]
+[e $ < -> _i `ui -> # _inputReport `ui 721  ]
+[e $U 722  ]
+[e :U 721 ]
+"439
+[; ;app_device_keyboard.c: 439:         {
+{
+"440
+[; ;app_device_keyboard.c: 440:             if(*((uint8_t*)&oldInputReport + i) != *((uint8_t*)&inputReport + i))
+[e $ ! != -> *U + -> &U _oldInputReport `*uc * -> -> _i `i `x -> -> # *U -> &U _oldInputReport `*uc `i `x `i -> *U + -> &U _inputReport `*uc * -> -> _i `i `x -> -> # *U -> &U _inputReport `*uc `i `x `i 724  ]
+"441
+[; ;app_device_keyboard.c: 441:             {
+{
+"442
+[; ;app_device_keyboard.c: 442:                 needToSendNewReportPacket = 1;
+[e = _needToSendNewReportPacket -> -> 1 `i `a ]
+"443
+[; ;app_device_keyboard.c: 443:                 break;
+[e $U 722  ]
+"444
+[; ;app_device_keyboard.c: 444:             }
+}
+[e :U 724 ]
+"445
+[; ;app_device_keyboard.c: 445:         }
+}
+[e ++ _i -> -> 1 `i `uc ]
+[e $ < -> _i `ui -> # _inputReport `ui 721  ]
+[e :U 722 ]
+}
+"450
+[; ;app_device_keyboard.c: 450:         if(keyboardIdleRate != 0)
+[e $ ! != _keyboardIdleRate -> 0 `i 725  ]
+"451
+[; ;app_device_keyboard.c: 451:         {
+{
+"453
+[; ;app_device_keyboard.c: 453:             if(TimeDeltaMilliseconds >= keyboardIdleRate)
+[e $ ! >= _TimeDeltaMilliseconds _keyboardIdleRate 726  ]
+"454
+[; ;app_device_keyboard.c: 454:             {
+{
+"455
+[; ;app_device_keyboard.c: 455:                 needToSendNewReportPacket = 1;
+[e = _needToSendNewReportPacket -> -> 1 `i `a ]
+"456
+[; ;app_device_keyboard.c: 456:             }
+}
+[e :U 726 ]
+"457
+[; ;app_device_keyboard.c: 457:         }
+}
+[e :U 725 ]
+"461
+[; ;app_device_keyboard.c: 461:         if(needToSendNewReportPacket == 1)
+[e $ ! == -> _needToSendNewReportPacket `i -> 1 `i 727  ]
+"462
+[; ;app_device_keyboard.c: 462:         {
+{
+"466
+[; ;app_device_keyboard.c: 466:             oldInputReport = inputReport;
+[e = _oldInputReport _inputReport ]
+"469
+[; ;app_device_keyboard.c: 469:             keyboard.lastINTransmission = USBTransferOnePacket(1,1,(uint8_t*)&inputReport,sizeof(inputReport));
+[e = . _keyboard 0 ( _USBTransferOnePacket (4 , , , -> -> 1 `i `uc -> -> 1 `i `uc -> &U _inputReport `*uc -> -> # _inputReport `ui `uc ]
+"470
+[; ;app_device_keyboard.c: 470:             OldSOFCount = LocalSOFCount;
+[e = _OldSOFCount _LocalSOFCount ]
+"471
+[; ;app_device_keyboard.c: 471:         }
+}
+[e :U 727 ]
+"473
+[; ;app_device_keyboard.c: 473:     }
+}
+[e :U 708 ]
+"482
+[; ;app_device_keyboard.c: 482:     if(((keyboard.lastOUTTransmission != 0x0000) && ((*(volatile uint8_t*)keyboard.lastOUTTransmission & 0x80) != 0x00)) == 0)
+[e $ ! == -> && != . _keyboard 1 -> -> 0 `i `*v != & -> *U -> . _keyboard 1 `*Vuc `i -> 128 `i -> 0 `i `i -> 0 `i 728  ]
+"483
+[; ;app_device_keyboard.c: 483:     {
+{
+"484
+[; ;app_device_keyboard.c: 484:         APP_KeyboardProcessOutputReport();
+[e ( _APP_KeyboardProcessOutputReport ..  ]
+"486
+[; ;app_device_keyboard.c: 486:         keyboard.lastOUTTransmission = USBTransferOnePacket(1,0,(uint8_t*)&outputReport,sizeof(outputReport));
+[e = . _keyboard 1 ( _USBTransferOnePacket (4 , , , -> -> 1 `i `uc -> -> 0 `i `uc -> &U _outputReport `*uc -> -> # _outputReport `ui `uc ]
+"487
+[; ;app_device_keyboard.c: 487:     }
+}
+[e :U 728 ]
+"489
+[; ;app_device_keyboard.c: 489:     return;
+[e $UE 699  ]
+"490
+[; ;app_device_keyboard.c: 490: }
+[e :UE 699 ]
+}
+"492
+[; ;app_device_keyboard.c: 492: static void APP_KeyboardProcessOutputReport(void)
+[v _APP_KeyboardProcessOutputReport `(v ~T0 @X0 1 sf ]
+"493
+[; ;app_device_keyboard.c: 493: {
+{
+[e :U _APP_KeyboardProcessOutputReport ]
+[f ]
+"494
+[; ;app_device_keyboard.c: 494:     if(outputReport.leds.capsLock)
+[e $ ! != -> . . _outputReport 1 1 `i -> 0 `i 730  ]
+"495
+[; ;app_device_keyboard.c: 495:     {
+{
+"496
+[; ;app_device_keyboard.c: 496:         LED_On(LED_D2);
+[e ( _LED_On (1 . `E4926 2 ]
+"497
+[; ;app_device_keyboard.c: 497:     }
+}
+[e $U 731  ]
+"498
+[; ;app_device_keyboard.c: 498:     else
+[e :U 730 ]
+"499
+[; ;app_device_keyboard.c: 499:     {
+{
+"500
+[; ;app_device_keyboard.c: 500:         LED_Off(LED_D2);
+[e ( _LED_Off (1 . `E4926 2 ]
+"501
+[; ;app_device_keyboard.c: 501:     }
+}
+[e :U 731 ]
+"502
+[; ;app_device_keyboard.c: 502: }
+[e :UE 729 ]
+}
+"504
+[; ;app_device_keyboard.c: 504: static void USBHIDCBSetReportComplete(void)
+[v _USBHIDCBSetReportComplete `(v ~T0 @X0 1 sf ]
+"505
+[; ;app_device_keyboard.c: 505: {
+{
+[e :U _USBHIDCBSetReportComplete ]
+[f ]
+"508
+[; ;app_device_keyboard.c: 508:     outputReport.value = CtrlTrfData[0];
+[e = . _outputReport 0 *U + &U _CtrlTrfData * -> -> -> 0 `i `ui `ux -> -> # *U &U _CtrlTrfData `ui `ux ]
+"511
+[; ;app_device_keyboard.c: 511:     APP_KeyboardProcessOutputReport();
+[e ( _APP_KeyboardProcessOutputReport ..  ]
+"512
+[; ;app_device_keyboard.c: 512: }
+[e :UE 732 ]
+}
+"514
+[; ;app_device_keyboard.c: 514: void USBHIDCBSetReportHandler(void)
+[v _USBHIDCBSetReportHandler `(v ~T0 @X0 1 ef ]
+"515
+[; ;app_device_keyboard.c: 515: {
+{
+[e :U _USBHIDCBSetReportHandler ]
+[f ]
+"519
+[; ;app_device_keyboard.c: 519:     {outPipes[0].pDst.bRam = (uint8_t*)&CtrlTrfData;outPipes[0].wCount.Val = 8;outPipes[0].pFunc = USBHIDCBSetReportComplete;outPipes[0].info.bits.busy = 1; };
+{
+[e = . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 0 0 -> &U _CtrlTrfData `*uc ]
+[e = . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 2 0 -> -> 8 `i `us ]
+[e = . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 3 &U _USBHIDCBSetReportComplete ]
+[e = . . . *U + &U _outPipes * -> -> -> 0 `i `ui `ux -> -> # *U &U _outPipes `ui `ux 1 0 1 -> -> 1 `i `uc ]
+}
+"520
+[; ;app_device_keyboard.c: 520: }
+[e :UE 733 ]
+}
+"525
+[; ;app_device_keyboard.c: 525: void USBHIDCBSetIdleRateHandler(uint8_t reportID, uint8_t newIdleRate)
+[v _USBHIDCBSetIdleRateHandler `(v ~T0 @X0 1 ef2`uc`uc ]
+"526
+[; ;app_device_keyboard.c: 526: {
+{
+[e :U _USBHIDCBSetIdleRateHandler ]
+"525
+[; ;app_device_keyboard.c: 525: void USBHIDCBSetIdleRateHandler(uint8_t reportID, uint8_t newIdleRate)
+[v _reportID `uc ~T0 @X0 1 r1 ]
+[v _newIdleRate `uc ~T0 @X0 1 r2 ]
+"526
+[; ;app_device_keyboard.c: 526: {
+[f ]
+"530
+[; ;app_device_keyboard.c: 530:     if(reportID == 0)
+[e $ ! == -> _reportID `i -> 0 `i 735  ]
+"531
+[; ;app_device_keyboard.c: 531:     {
+{
+"532
+[; ;app_device_keyboard.c: 532:         keyboardIdleRate = newIdleRate;
+[e = _keyboardIdleRate -> _newIdleRate `i ]
+"533
+[; ;app_device_keyboard.c: 533:     }
+}
+[e :U 735 ]
+"534
+[; ;app_device_keyboard.c: 534: }
+[e :UE 734 ]
+}
